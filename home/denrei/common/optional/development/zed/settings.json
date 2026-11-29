@@ -35,6 +35,10 @@
   "show_edit_predictions": true,
   "icon_theme": "Material Icon Theme",
   "agent": {
+    "auto_compact": {
+      "threshold": "90%",
+      "enabled": false
+    },
     "threads_sidebar": {
       "position": "right"
     },

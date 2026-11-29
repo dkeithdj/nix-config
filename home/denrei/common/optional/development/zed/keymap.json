@@ -3,11 +3,23 @@
     "context": "Editor && (vim_mode == normal || vim_mode == visual) && !VimWaiting && !menu",
     "bindings": {
       // put key-bindings here if you want them to work in normal & visual mode
+      // Navigate between panes
+      "ctrl-h": "workspace::ActivatePaneLeft",
+      "ctrl-l": "workspace::ActivatePaneRight",
+      "ctrl-k": "workspace::ActivatePaneUp",
+      "ctrl-j": "workspace::ActivatePaneDown",
       // Git
-      "space g h d": "editor::ToggleSelectedDiffHunks",
+      "space g b": "git::Blame",
+      "space g d": "git::Diff",
+      "space g h p": "editor::ToggleSelectedDiffHunks",
       "space g h r": "git::Restore",
+      // Symbol search
+      "space s s": "outline::Toggle",
+      "space s S": "project_symbols::Toggle",
+      // Format
+      "space c f": "editor::Format",
       // Toggle inlay hints
-      "space t i": "editor::ToggleInlayHints",
+      "space u h": "editor::ToggleInlayHints",
       // Toggle soft wrap
       "space u w": "editor::ToggleSoftWrap",
       // NOTE: Toggle Zen mode, not fully working yet
@@ -28,11 +40,6 @@
   {
     "context": "Editor",
     "bindings": {
-      // Navigate between panel
-      "alt-h": "workspace::ActivatePaneLeft",
-      "alt-l": "workspace::ActivatePaneRight",
-      "alt-k": "workspace::ActivatePaneUp",
-      "alt-j": "workspace::ActivatePaneDown",
       "ctrl-alt-k": "projects::OpenRecent"
     }
   },
@@ -43,11 +50,10 @@
       // Window movement bindings
       // Ctrl jklk to move between panes
       // +LSP
-      "space b": "git::Blame",
       "shift-k": "editor::Hover",
-      "space o": "tab_switcher::Toggle",
+      "space ,": "tab_switcher::Toggle",
       "space c a": "editor::ToggleCodeActions",
-      "space t": "workspace::NewCenterTerminal",
+      "space f t": "workspace::NewCenterTerminal",
       "space .": "editor::ToggleCodeActions",
       "space c r": "editor::Rename",
       "n": "search::SelectNextMatch",
@@ -65,9 +71,6 @@
       // TODO: Go to next/prev error
       "] e": "editor::GoToDiagnostic",
       "[ e": "editor::GoToPreviousDiagnostic",
-      // Symbol search
-      "s s": "outline::Toggle",
-      "s S": "project_symbols::Toggle",
       // Diagnostic
       "space x x": "diagnostics::Deploy",
       // +Git
@@ -110,8 +113,7 @@
     "context": "Editor && vim_operator == c",
     "bindings": {
       "c": "vim::CurrentLine",
-      "r": "editor::Rename", // zed specific
-      "a": "editor::ToggleCodeActions" // zed specific
+      "r": "editor::Rename" // zed specific
     }
   },
   // Toggle terminal
@@ -138,10 +140,10 @@
       "ctrl-n": "workspace::NewTerminal",
       "ctrl-alt-h": "pane::ActivatePreviousItem",
       "ctrl-alt-l": "pane::ActivateNextItem",
-      "alt-h": "workspace::ActivatePaneLeft",
-      "alt-l": "workspace::ActivatePaneRight",
-      "alt-k": "workspace::ActivatePaneUp",
-      "alt-j": "workspace::ActivatePaneDown"
+      "ctrl-h": "workspace::ActivatePaneLeft",
+      "ctrl-l": "workspace::ActivatePaneRight",
+      "ctrl-k": "workspace::ActivatePaneUp",
+      "ctrl-j": "workspace::ActivatePaneDown"
     }
   },
   // File panel (netrw)
@@ -159,10 +161,10 @@
       "q": "workspace::ToggleLeftDock",
       "space e": "workspace::ToggleLeftDock",
       // Navigate between panel
-      "alt-h": "workspace::ActivatePaneLeft",
-      "alt-l": "workspace::ActivatePaneRight",
-      "alt-k": "workspace::ActivatePaneUp",
-      "alt-j": "workspace::ActivatePaneDown"
+      "ctrl-h": "workspace::ActivatePaneLeft",
+      "ctrl-l": "workspace::ActivatePaneRight",
+      "ctrl-k": "workspace::ActivatePaneUp",
+      "ctrl-j": "workspace::ActivatePaneDown"
     }
   },
   // Panel nagivation
