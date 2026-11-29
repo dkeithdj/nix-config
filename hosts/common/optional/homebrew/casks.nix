@@ -35,6 +35,7 @@ _:
   # Entertainment Tools
   "vlc"
   "transmission"
+  "jellyfin-media-player"
 
   # Productivity Tools
   "raycast"
