@@ -1,13 +1,14 @@
 # Place a copy of this config to ~/.aerospace.toml
 # After that, you can edit ~/.aerospace.toml to your liking
 
-# You can use it to add commands that run after login to macOS user session.
-# 'start-at-login' needs to be 'true' for 'after-login-command' to work
-# Available commands: https://nikitabobko.github.io/AeroSpace/commands
-after-login-command = []
+# Config version for compatibility and deprecations
+# See: https://nikitabobko.github.io/AeroSpace/guide#config-version
+config-version = 2
+
+# Workspaces that stay alive even when they are empty and invisible
+persistent-workspaces = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"]
 
 # You can use it to add commands that run after AeroSpace startup.
-# 'after-startup-command' is run after 'after-login-command'
 # Available commands : https://nikitabobko.github.io/AeroSpace/commands
 after-startup-command = [
   'exec-and-forget borders active_color=0xffe1e3e4 inactive_color=0xff494d64 width=3.0',
@@ -47,6 +48,46 @@ on-focus-changed = [
 # Useful if you don't use this macOS feature, but accidentally hit cmd-h or cmd-alt-h key
 # Also see: https://nikitabobko.github.io/AeroSpace/goodies#disable-hide-app
 automatically-unhide-macos-hidden-apps = true
+
+# Move apps directly to a workspace
+# Use 'aerospace list-apps' to get the app-id
+# See: https://nikitabobko.github.io/AeroSpace/guide#on-window-detected-callback
+on-window-detected = [
+  # Float every window by default, then keep evaluating the rules below
+  { check-further-callbacks = true, run = 'layout floating' },
+  {
+    if = 'test %{app-bundle-id} = com.spotify.client',
+    run = 'move-node-to-workspace 7',
+  },
+  {
+    if = 'test %{app-bundle-id} = com.hnc.Discord',
+    run = 'move-node-to-workspace 6',
+  },
+  {
+    if = 'test %{app-bundle-id} = com.facebook.archon.developerID',
+    run = 'move-node-to-workspace 9',
+  },
+  {
+    if = 'test %{app-bundle-id} = com.brave.Browser',
+    run = ['layout floating', 'move-node-to-workspace 5'],
+  },
+  {
+    if = 'test %{app-bundle-id} = com.tinyspeck.slackmacgap', # Slack
+    run = 'move-node-to-workspace 4',
+  },
+  {
+    if = 'test %{app-bundle-id} = com.mitchellh.ghostty',
+    run = ['layout tiling', 'move-node-to-workspace 3'],
+  },
+  {
+    if = 'test %{app-bundle-id} = com.github.wez.wezterm',
+    run = ['layout tiling', 'move-node-to-workspace 3'],
+  },
+  {
+    if = 'test %{app-bundle-id} = dev.zed.Zed-Preview',
+    run = ['layout floating', 'move-node-to-workspace 2'],
+  },
+]
 
 # Possible values: (qwerty|dvorak|colemak)
 # See https://nikitabobko.github.io/AeroSpace/guide#key-mapping
@@ -183,45 +224,5 @@ down = 'volume down'
 up = 'volume up'
 shift-down = ['volume set 0', 'mode main']
 
-# Move apps directly to a workspace
-# Use 'aerospace list-apps' to get the app-id
-
 [workspace-to-monitor-force-assignment]
 10 = 'secondary'
-
-[[on-window-detected]]
-check-further-callbacks = true
-run = 'layout floating'
-
-[[on-window-detected]]
-if.app-id = 'com.spotify.client'
-run = 'move-node-to-workspace 7'
-
-[[on-window-detected]]
-if.app-id = 'com.hnc.Discord'
-run = 'move-node-to-workspace 6'
-
-[[on-window-detected]]
-if.app-id = 'com.facebook.archon.developerID'
-run = 'move-node-to-workspace 9'
-
-[[on-window-detected]]
-if.app-id = "com.brave.Browser"
-run = ["layout floating", "move-node-to-workspace 5"]
-
-[[on-window-detected]]
-if.app-id = "com.tinyspeck.slackmacgap" # Slack
-run = "move-node-to-workspace 4"
-
-[[on-window-detected]]
-if.app-id = "com.mitchellh.ghostty"
-run = ["layout tiling", "move-node-to-workspace 3"]
-
-
-[[on-window-detected]]
-if.app-id = "com.github.wez.wezterm"
-run = ["layout tiling", "move-node-to-workspace 3"]
-
-[[on-window-detected]]
-if.app-id = "dev.zed.Zed-Preview"
-run = ["layout floating", "move-node-to-workspace 2"]
